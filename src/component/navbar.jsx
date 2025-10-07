@@ -14,8 +14,9 @@ import {
 import AdbIcon from "@mui/icons-material/Adb";
 import MenuIcon from "@mui/icons-material/Menu";
 import SearchIcon from "@mui/icons-material/Search";
+import { NavLink } from "react-router-dom";
 
-const pages = ["Homme", "Shop", "About", "Contact"];
+const pages = ["Home", "Product", "Category", "Contact"];
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState(null);
@@ -35,26 +36,8 @@ function Navbar() {
       sx={{ color: "#002f58", borderRadius: "12px" }}
     >
       <Container maxWidth="xl">
-        <Toolbar
-         disableGutters
-         >
+        <Toolbar disableGutters>
           <AdbIcon sx={{ display: { xs: "none", sm: "flex" }, mr: 1 }} />
-          <Typography
-            variant="h6"
-            noWrap
-            // color="primary"
-            sx={{
-              mr: 2,
-              display: { xs: "none", sm: "flex" },
-              fontFamily: "monospace",
-              fontWeight: 700,
-              letterSpacing: ".3rem",
-              textDecoration: "none",
-              color: "#002f58",
-            }}
-          >
-            LOGO
-          </Typography>
 
           <Box sx={{ flexGrow: 1, display: { xs: "flex", sm: "none" } }}>
             <IconButton
@@ -85,35 +68,20 @@ function Navbar() {
             >
               {pages.map((page) => (
                 <MenuItem key={page} onClick={handleCloseNavMenu}>
-                  <Typography
-                    // color="primary"
-                    sx={{ textAlign: "center", color: "#002f58" }}
-                  >
-                    {page}
-                  </Typography>
+                  <NavLink to={page == "Home" ? "/" : page}>
+                    <Typography
+                      // color="primary"
+                      sx={{ textAlign: "center", color: "#002f58" }}
+                    >
+                      {page}
+                    </Typography>
+                  </NavLink>
                 </MenuItem>
               ))}
             </Menu>
           </Box>
           <AdbIcon sx={{ display: { xs: "flex", sm: "none" }, mr: 1 }} />
-          <Typography
-            variant="h5"
-            noWrap
-            component="a"
-            href="#app-bar-with-responsive-menu"
-            sx={{
-              mr: 2,
-              display: { xs: "flex", sm: "none" },
-              flexGrow: 1,
-              fontFamily: "monospace",
-              fontWeight: 700,
-              letterSpacing: ".3rem",
-            color :"#002f58",
-              textDecoration: "none",
-            }}
-          >
-            LOGO
-          </Typography>
+
           <Box
             sx={{
               flexGrow: 1,
@@ -123,18 +91,25 @@ function Navbar() {
             justifyContent="flex-end"
           >
             {pages.map((page) => (
-              <Button
-                key={page}
-                onClick={handleCloseNavMenu}
-                sx={{ my: 2, display: "block", fontWeight: "bold", color :"#002f58", }}
-              >
-                {page}
-              </Button>
+              <NavLink to={page == "Home" ? "/" : page}>
+                <Button
+                  key={page}
+                  onClick={handleCloseNavMenu}
+                  sx={{
+                    my: 2,
+                    display: "block",
+                    fontWeight: "bold",
+                    color: "#002f58",
+                  }}
+                >
+                  {page}
+                </Button>
+              </NavLink>
             ))}
           </Box>
 
           <Box sx={{ flexGrow: 0 }}>
-            <Input startAdornment={<SearchIcon sx={{color :"#002f58"}} />} />
+            <Input startAdornment={<SearchIcon sx={{ color: "#002f58" }} />} />
           </Box>
         </Toolbar>
       </Container>

@@ -4,25 +4,40 @@ import {
   CardMedia,
   Typography,
   CardActionArea,
+  Box,
 } from "@mui/material";
 // import productImage from "../assets/bannerImage.png";
 
 const CategoryCard = () => {
   return (
     <>
-      <Card
+      <Box component="section" sx={{ m: 2 }}>
+        <Typography variant="h4" component="h4" sx={{ color: "white" }}>
+          Category
+        </Typography>
+      </Box>
+      <Box
+        component="section"
         sx={{
-          width: 310,
-          height: 210,
-          m: 1,
-          p: 3.5,
-          // background: "cover",
-          borderRadius: 3,
-          textAlign: "center",
-          background: "cadetblue"
+          m: 2,
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
         }}
       >
-        {/* <CardActionArea>
+        <Card
+          sx={{
+            width: 310,
+            height: 210,
+            m: 1,
+            p: 3.5,
+            // background: "cover",
+            borderRadius: 3,
+            textAlign: "center",
+            background: "cadetblue",
+          }}
+        >
+          {/* <CardActionArea>
           <CardMedia
             component="img"
             // width="500"
@@ -38,44 +53,45 @@ const CategoryCard = () => {
             </Typography>
           </CardContent>
         </CardActionArea> */}
-      </Card>
-      <Card
-        sx={{
-          width: 310,
-          height: 210,
-          m: 1,
-          p: 3.5,
-          // background: "cover",
-          borderRadius: 3,
-          textAlign: "center",
-          background: "cadetblue"
-        }}
-      ></Card>
-      <Card
-        sx={{
-          width: 310,
-          height: 210,
-          m: 1,
-          p: 3.5,
-          // background: "cover",
-          borderRadius: 3,
-          textAlign: "center",
-          background: "cadetblue"
-        }}
-      ></Card>
+        </Card>
+        <Card
+          sx={{
+            width: 310,
+            height: 210,
+            m: 1,
+            p: 3.5,
+            // background: "cover",
+            borderRadius: 3,
+            textAlign: "center",
+            background: "cadetblue",
+          }}
+        ></Card>
+        <Card
+          sx={{
+            width: 310,
+            height: 210,
+            m: 1,
+            p: 3.5,
+            // background: "cover",
+            borderRadius: 3,
+            textAlign: "center",
+            background: "cadetblue",
+          }}
+        ></Card>
 
-      <Card
-        sx={{
-          width: 310,
-          height: 210,
-          m: 1,
-          p: 3.5,
-          // background: "cover",
-          borderRadius: 3,
-          textAlign: "center",
-          background: "cadetblue"
-        }}
-      ></Card>
+        <Card
+          sx={{
+            width: 310,
+            height: 210,
+            m: 1,
+            p: 3.5,
+            // background: "cover",
+            borderRadius: 3,
+            textAlign: "center",
+            background: "cadetblue",
+          }}
+        ></Card>
+      </Box>
     </>
   );
 };
